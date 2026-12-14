@@ -26,7 +26,7 @@ export const SITE = {
   publicPath: BASE_PATH || DEFAULT_BASE_PATH,
   tagline: "What is my IP address?",
   description:
-    "See your public IPv4 and IPv6 address instantly, with the city, ISP, ASN, timezone and VPN or proxy status attached to it. Look up any IPv4 or IPv6 address, powered by the ipstack API.",
+    "See your public IPv4 and IPv6 address with city, ISP, ASN, timezone and VPN or proxy status. Look up any IP address for free, powered by ipstack.",
   locale: "en_US",
 } as const;
 

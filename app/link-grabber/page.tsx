@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Link Grabber: see the IP behind a click",
   description:
-    "Create a trackable link, share it, and see the IP address, approximate location, ISP and device of everyone who opens it. Visitors see exactly what was captured before they continue.",
+    "Create a trackable link and see the IP address, location, ISP and device of everyone who opens it. Visitors see what was captured before they continue.",
   alternates: { canonical: `${SITE_URL}/link-grabber` },
 };
 
