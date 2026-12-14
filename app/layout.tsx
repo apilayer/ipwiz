@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     "ASN lookup",
     "ipstack API",
   ],
-  alternates: { canonical: "/" },
+  alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
     url: SITE_URL,
