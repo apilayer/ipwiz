@@ -5,6 +5,7 @@ import { newGrabCode, newId } from "@/app/lib/codes";
 import { getOwnerCookie } from "@/app/lib/identity";
 import { shortenUrl } from "@/app/lib/shorten";
 import { BASE_PATH } from "@/app/lib/basePath";
+import { withApiLogging } from "@/app/lib/logger";
 
 function originFor(request: NextRequest): string {
   const envOrigin = process.env.NEXT_PUBLIC_SITE_ORIGIN;
@@ -29,7 +30,7 @@ function normalizeDestination(raw: string): string | null {
   }
 }
 
-export async function POST(request: NextRequest) {
+export const POST = withApiLogging("POST /api/grabs", async (request: NextRequest) => {
   const owner = await getOwnerCookie();
   if (!owner) {
     return Response.json({ error: "Missing identity cookie." }, { status: 400 });
@@ -67,9 +68,9 @@ export async function POST(request: NextRequest) {
   });
 
   return Response.json({ id, code, fullUrl, shortUrl });
-}
+});
 
-export async function GET() {
+export const GET = withApiLogging("GET /api/grabs", async (_request: NextRequest) => {
   const owner = await getOwnerCookie();
   if (!owner) return Response.json({ grabs: [] });
 
@@ -92,4 +93,4 @@ export async function GET() {
     .orderBy(sql`${schema.grabs.createdAt} DESC`);
 
   return Response.json({ grabs: rows });
-}
+});

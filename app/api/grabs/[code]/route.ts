@@ -2,11 +2,12 @@ import type { NextRequest } from "next/server";
 import { and, asc, eq } from "drizzle-orm";
 import { db, schema } from "@/app/lib/db";
 import { getOwnerCookie } from "@/app/lib/identity";
+import { withApiLogging } from "@/app/lib/logger";
 
-export async function GET(
+export const GET = withApiLogging("GET /api/grabs/[code]", async (
   _request: NextRequest,
   ctx: RouteContext<"/api/grabs/[code]">
-) {
+) => {
   const { code } = await ctx.params;
   const owner = await getOwnerCookie();
   if (!owner) return Response.json({ error: "unauthorized" }, { status: 401 });
@@ -33,7 +34,7 @@ export async function GET(
   }));
 
   return Response.json({ grab, clicks });
-}
+});
 
 function safeParse(s: string): unknown {
   try {

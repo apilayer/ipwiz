@@ -1,4 +1,5 @@
 import type { IPstackResponse } from "./ipstack";
+import { loggedFetch } from "./logger";
 
 const IPSTACK_BASE = "http://api.ipstack.com";
 
@@ -22,7 +23,7 @@ export async function lookupIp(ip: string | null): Promise<{
 
   const started = Date.now();
   try {
-    const res = await fetch(url, { cache: "no-store" });
+    const res = await loggedFetch("upstream:ipstack-server-lookup", url, { cache: "no-store" });
     const body = (await res.json()) as IPstackResponse;
     return {
       target,

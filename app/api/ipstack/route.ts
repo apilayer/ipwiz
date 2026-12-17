@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import type { IPstackResponse, LookupResult } from "@/app/lib/ipstack";
+import { loggedFetch, withApiLogging } from "@/app/lib/logger";
 
 const IPSTACK_BASE = "http://api.ipstack.com";
 
@@ -21,7 +22,7 @@ const isValidIp = (ip: string) => {
 const maskKey = (url: string) =>
   url.replace(/access_key=[^&]+/i, "access_key=••••••••");
 
-export async function GET(request: NextRequest) {
+export const GET = withApiLogging("GET /api/ipstack", async (request: NextRequest) => {
   const key = process.env.IPSTACK_ACCESS_KEY;
   if (!key || key === "PASTE_YOUR_NEW_IPSTACK_KEY_HERE") {
     return Response.json(
@@ -59,7 +60,7 @@ export async function GET(request: NextRequest) {
   const started = Date.now();
   let upstream: Response;
   try {
-    upstream = await fetch(endpoint, { cache: "no-store" });
+    upstream = await loggedFetch("upstream:ipstack-lookup", endpoint, { cache: "no-store" });
   } catch (e) {
     return Response.json(
       {
@@ -78,4 +79,4 @@ export async function GET(request: NextRequest) {
   };
 
   return Response.json(result);
-}
+});

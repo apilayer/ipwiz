@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BASE_PATH } from "@/app/lib/basePath";
+import { loggedFetch } from "@/app/lib/logger";
 import Link from "next/link";
 
 type CreatedGrab = {
@@ -41,7 +42,7 @@ export function GrabButton() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`${BASE_PATH}/api/grabs`, {
+      const res = await loggedFetch("client:POST /api/grabs", `${BASE_PATH}/api/grabs`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({

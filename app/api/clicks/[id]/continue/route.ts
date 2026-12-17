@@ -1,11 +1,12 @@
 import type { NextRequest } from "next/server";
 import { eq } from "drizzle-orm";
 import { db, schema } from "@/app/lib/db";
+import { withApiLogging } from "@/app/lib/logger";
 
-export async function GET(
+export const GET = withApiLogging("GET /api/clicks/[id]/continue", async (
   _request: NextRequest,
   ctx: RouteContext<"/api/clicks/[id]/continue">
-) {
+) => {
   const { id } = await ctx.params;
 
   const [click] = await db
@@ -28,4 +29,4 @@ export async function GET(
     .where(eq(schema.clicks.id, id));
 
   return Response.redirect(grab.destinationUrl, 302);
-}
+});
